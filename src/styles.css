@@ -1,0 +1,268 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-champagne: #c9a84c;
+  --color-rose-gold: #b76e79;
+  --color-blush: #f4d9d0;
+  --color-cream: #fdfaf6;
+  --color-ink: #1a1a1a;
+  --color-muted-ink: #6b6b6b;
+  --color-line: #ede8e3;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-display: "Playfair Display", "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-logo: "Bodoni Moda", "Playfair Display", "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 1rem;
+  --background: oklch(0.985 0.008 80);
+  --foreground: oklch(0.18 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0 0);
+  --primary: oklch(0.74 0.12 80);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.96 0.01 60);
+  --secondary-foreground: oklch(0.2 0 0);
+  --muted: oklch(0.96 0.01 60);
+  --muted-foreground: oklch(0.5 0 0);
+  --accent: oklch(0.92 0.03 20);
+  --accent-foreground: oklch(0.2 0 0);
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.92 0.01 60);
+  --input: oklch(0.92 0.01 60);
+  --ring: oklch(0.74 0.12 80);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    letter-spacing: 0.02em;
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 30s linear infinite; }
+
+.btn-primary {
+  background-image: linear-gradient(to right, #c9a84c, #b76e79);
+  color: white;
+  border-radius: 9999px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  transition:
+    opacity 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-primary:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(201, 168, 76, 0.28);
+}
+
+.btn-outline {
+  border: 1px solid #c9a84c;
+  color: #c9a84c;
+  border-radius: 9999px;
+  transition: all 200ms;
+}
+.btn-outline:hover { background-color: #c9a84c; color: white; }
+
+.luxe-card {
+  background: #ffffff;
+  border-radius: 1rem;
+  border: 1px solid rgba(237, 232, 227, 0.95);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+  transition:
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.luxe-card:hover {
+  transform: translateY(-4px) scale(1.012);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.09),
+    0 0 0 1px rgba(201, 168, 76, 0.12);
+  border-color: rgba(201, 168, 76, 0.22);
+}
+
+.luxe-heading {
+  letter-spacing: 0.04em;
+}
+
+.luxe-glass {
+  background-color: rgba(253, 250, 246, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(237, 232, 227, 0.9);
+}
+
+/* LuxeQueen logo — elite two-layer gold treatment */
+.font-logo {
+  font-family: var(--font-logo);
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 24;
+}
+
+/* Layer B — soft champagne aura (quiet luxury, not neon) */
+.luxequeen-logo-mark {
+  position: relative;
+  isolation: isolate;
+}
+
+.luxequeen-logo-mark::before {
+  content: "";
+  position: absolute;
+  inset: -28% -10% -22% -6%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 88% 78% at 52% 58%,
+    rgba(245, 230, 190, 0.55) 0%,
+    rgba(217, 192, 122, 0.28) 38%,
+    rgba(201, 168, 76, 0.12) 58%,
+    transparent 74%
+  );
+  filter: blur(11px);
+  opacity: 0.72;
+  animation: luxequeen-aura 6s ease-in-out infinite;
+}
+
+.luxequeen-logo-mark::after {
+  content: "";
+  position: absolute;
+  inset: -12% -4%;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 9999px;
+  box-shadow:
+    0 0 18px rgba(232, 208, 140, 0.22),
+    0 0 36px rgba(201, 168, 76, 0.14);
+  opacity: 0.55;
+  animation: luxequeen-aura-ring 6s ease-in-out infinite;
+}
+
+/* Layer A — brushed champagne gold shimmer on typography */
+.luxequeen-logo-fill {
+  background: linear-gradient(
+    108deg,
+    #7a6230 0%,
+    #9a7d3f 10%,
+    #b8954a 20%,
+    #d4b96a 32%,
+    #f2e8cf 44%,
+    #faf6ea 50%,
+    #e8d9a8 56%,
+    #c9a84c 68%,
+    #b8954a 80%,
+    #a68942 92%,
+    #8f7340 100%
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: luxequeen-shimmer 6s ease-in-out infinite;
+  text-shadow:
+    0 1px 0 rgba(255, 252, 245, 0.35),
+    0 -1px 0 rgba(90, 70, 30, 0.18);
+}
+
+.luxequeen-logo-swash,
+.luxequeen-logo-crown,
+.luxequeen-logo-arc {
+  animation: luxequeen-shimmer-svg 6s ease-in-out infinite;
+}
+
+.luxequeen-logo-crown {
+  filter: drop-shadow(0 0 2px rgba(201, 168, 76, 0.35));
+}
+
+@keyframes luxequeen-shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes luxequeen-shimmer-svg {
+  0%,
+  100% {
+    opacity: 0.88;
+    filter: drop-shadow(0 0 1px rgba(201, 168, 76, 0.2)) brightness(0.96);
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 4px rgba(232, 208, 140, 0.45)) brightness(1.06);
+  }
+}
+
+@keyframes luxequeen-aura {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes luxequeen-aura-ring {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.02);
+  }
+}
